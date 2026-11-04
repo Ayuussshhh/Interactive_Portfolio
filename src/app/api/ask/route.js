@@ -3,14 +3,24 @@ import path from "node:path"
 import { NextResponse } from "next/server"
 
 export const dynamic = "force-dynamic"
+export const maxDuration = 60
 
-const AGENT = "http://127.0.0.1:8787"
 let child = null
 let boot = null
 
+function agentUrl() {
+  return (process.env.AGENT_URL || "http://127.0.0.1:8787").replace(/\/$/, "")
+}
+
+function isRemote() {
+  return Boolean(process.env.AGENT_URL)
+}
+
 async function reachable() {
   try {
-    const res = await fetch(`${AGENT}/health`, { signal: AbortSignal.timeout(700) })
+    const res = await fetch(`${agentUrl()}/health`, {
+      signal: AbortSignal.timeout(isRemote() ? 8000 : 700),
+    })
     return res.ok
   } catch {
     return false
@@ -32,6 +42,13 @@ function startAgent() {
 
 async function ensureAgent() {
   if (await reachable()) return true
+  if (isRemote()) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      if (await reachable()) return true
+    }
+    return false
+  }
   if (!boot) {
     boot = (async () => {
       startAgent()
@@ -56,8 +73,8 @@ export async function GET() {
     )
   }
   try {
-    const res = await fetch(`${AGENT}/health`, {
-      signal: AbortSignal.timeout(1500),
+    const res = await fetch(`${agentUrl()}/health`, {
+      signal: AbortSignal.timeout(isRemote() ? 15000 : 1500),
       cache: "no-store",
     })
     const data = await res.json()
@@ -81,13 +98,17 @@ export async function POST(request) {
   const up = await ensureAgent()
   if (!up) {
     return NextResponse.json(
-      { error: "The voice agent did not start. Install its dependencies with pip install -r python/requirements.txt, then run npm run dev again." },
+      {
+        error: isRemote()
+          ? "The voice agent did not start."
+          : "The voice agent did not start. Install its dependencies with pip install -r python/requirements.txt, then run npm run dev again.",
+      },
       { status: 503 }
     )
   }
 
   try {
-    const res = await fetch(`${AGENT}/talk/stream`, {
+    const res = await fetch(`${agentUrl()}/talk/stream`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
