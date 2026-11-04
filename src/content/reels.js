@@ -241,6 +241,43 @@ export const reels = [
 
 export const reelById = (id) => reels.find((reel) => reel.id === id)
 
+const projectNames = [
+  ["schemaflow", ["schemaflow", "schema flow", "newbase", "new base"]],
+  ["schemarisk", ["schemarisk", "schema risk"]],
+  ["promptguard", ["promptguard", "prompt guard"]],
+  ["studious", ["studiousai", "studious ai", "studiosai", "studios ai", "studious", "studios"]],
+  ["quickdrop", ["quickdrop", "quick drop"]],
+  ["citronics", ["citronics"]],
+  ["syzygy", ["syzygy", "graph hacks", "graphhacks"]],
+  ["camera", ["facetrace", "face trace"]],
+  ["drone", ["drone ide", "drone"]],
+  ["lazur", ["lazur"]],
+  ["atlas", ["atlas"]],
+  ["lab", ["express solutions", "sap"]],
+  ["aura", ["aura"]],
+  ["pyshop", ["pyshop", "py shop"]],
+  ["android", ["android"]],
+  ["agents", ["hackwave", "product council", "multiagent", "ai agents"]],
+  ["site", ["final site"]],
+]
+
+export function namedScenes(text) {
+  const folded = ` ${String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `
+  const hits = []
+  for (const [scene, names] of projectNames) {
+    const at = names
+      .map((name) => folded.indexOf(` ${name} `))
+      .filter((index) => index >= 0)
+    if (at.length) hits.push([Math.min(...at), scene])
+  }
+  hits.sort((a, b) => a[0] - b[0])
+  const seen = []
+  for (const [, scene] of hits) {
+    if (!seen.includes(scene)) seen.push(scene)
+  }
+  return seen
+}
+
 export const prompts = [
   { label: "Why hire him", text: "Tell me who you are, how you work, and why a team should hire you.", avatar: "ayush" },
   { label: "How he decides", text: "What do you refuse to let a model decide?", avatar: "ayush" },

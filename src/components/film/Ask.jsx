@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { avatars } from "@/content/avatars"
+import { namedScenes } from "@/content/reels"
 
 const AskContext = createContext(null)
 
@@ -166,10 +167,11 @@ export function AskProvider({ children }) {
           if (event.type === "stage") {
             speaker = event.voice || speaker
             setAvatar(speaker)
+            const named = namedScenes(message)
             const nextScene = {
               line: "",
-              id: event.scene,
-              show: event.show || [],
+              id: named.length === 1 ? named[0] : named.length > 1 ? "connections" : event.scene,
+              show: named.length ? named : event.show || [],
               avatar: speaker,
               question: message,
             }

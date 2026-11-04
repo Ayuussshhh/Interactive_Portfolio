@@ -69,6 +69,7 @@ def complete(avatar_id, message, history):
         "scene tells the screen where to cut. It must be one of: "
         + ", ".join(sorted(SCENES)) + ". "
         "Choose connections when the answer compares several pieces.\n"
+        f"{SCENE_RULES}\n"
         "show is a list of scene ids to light. Use an empty list if none.\n\n"
         f"RECORD\n{RECORD}"
     )
@@ -120,13 +121,13 @@ def complete(avatar_id, message, history):
         raise RuntimeError(f"The model could not be reached. {error.reason}") from error
 
     raw = payload["choices"][0]["message"]["content"]
-    say, scene, show, speaker = _parse(raw, preferred)
+    say, scene, show, speaker = _parse(raw, preferred, message)
     if not say:
         raise RuntimeError("The model returned an empty answer.")
     return say, scene, show, speaker
 
 
-def _parse(raw, preferred):
+def _parse(raw, preferred, message=""):
     allowed = SCENES - {"connections"}
     scenes = SCENES
     fallback = preferred if preferred in AVATARS else "ayush"
@@ -148,6 +149,7 @@ def _parse(raw, preferred):
         speaker = preferred
     elif speaker not in AVATARS:
         speaker = fallback
+    scene, show = resolve_scene(message, scene if scene in scenes else "connections")
     return say, scene, show, speaker
 
 
@@ -157,6 +159,64 @@ SCENES = {
     "aura", "pyshop", "android", "agents", "site",
     "connections",
 }
+
+_PROJECT_NAMES = (
+    ("schemaflow", ("schemaflow", "schema flow", "newbase", "new base")),
+    ("schemarisk", ("schemarisk", "schema risk")),
+    ("promptguard", ("promptguard", "prompt guard")),
+    ("studious", ("studiousai", "studious ai", "studiosai", "studios ai", "studious", "studios")),
+    ("quickdrop", ("quickdrop", "quick drop")),
+    ("citronics", ("citronics",)),
+    ("syzygy", ("syzygy", "graph hacks", "graphhacks")),
+    ("camera", ("facetrace", "face trace")),
+    ("drone", ("drone ide", "drone")),
+    ("lazur", ("lazur",)),
+    ("atlas", ("atlas",)),
+    ("lab", ("express solutions", "sap")),
+    ("aura", ("aura",)),
+    ("pyshop", ("pyshop", "py shop")),
+    ("android", ("android",)),
+    ("agents", ("hackwave", "product council", "multiagent", "ai agents")),
+    ("site", ("final site",)),
+)
+
+SCENE_RULES = (
+    "If the visitor names a project, scene must be that id. "
+    "StudiousAI, Studious AI, StudiosAI, and Studios AI are studious, never atlas. "
+    "SchemaFlow and NewBase are schemaflow. SchemaRisk is schemarisk. "
+    "FaceTrace is camera. SAP and Express Solutions are lab. "
+    "Quickdrop is quickdrop. Syzygy and Graph Hacks are syzygy. "
+    "PromptGuard is promptguard. Citronics is citronics. Lazur is lazur. "
+    "Drone is drone. Aura is aura. PyShop is pyshop. Android is android. "
+    "Hackwave and Product Council are agents. Final site is site. Atlas is atlas."
+)
+
+
+def named_scenes(text):
+    folded = " " + re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip() + " "
+    hits = []
+    for scene, names in _PROJECT_NAMES:
+        found = [folded.find(f" {name} ") for name in names]
+        found = [index for index in found if index >= 0]
+        if found:
+            hits.append((min(found), scene))
+    hits.sort()
+    seen = []
+    for _, scene in hits:
+        if scene not in seen:
+            seen.append(scene)
+    return seen
+
+
+def resolve_scene(message, scene):
+    named = named_scenes(message)
+    if len(named) == 1:
+        return named[0], [named[0]]
+    if len(named) > 1:
+        return "connections", named
+    if scene not in SCENES:
+        scene = "connections"
+    return scene, shows_for(scene)
 
 
 def _clean_speech(text):
@@ -203,7 +263,8 @@ def stream_events(avatar_id, message, history, github_note=""):
         "If it is not in the record, say so in one sentence.\n"
         "Reply with one line and nothing else:\n"
         "voice|scene|the spoken answer\n"
-        "scene is one of: " + ", ".join(sorted(SCENES)) + ".\n\n"
+        "scene is one of: " + ", ".join(sorted(SCENES)) + ".\n"
+        f"{SCENE_RULES}\n\n"
         f"RECORD\n{RECORD}\n\n{github_note}"
     )
     messages = [{"role": "system", "content": system}]
@@ -235,6 +296,8 @@ def stream_events(avatar_id, message, history, github_note=""):
     )
     raw = ""
     header_sent = False
+    opened = "connections"
+    opened_show = shows_for("connections")
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             for line in response:
@@ -267,12 +330,14 @@ def stream_events(avatar_id, message, history, github_note=""):
                     voice = fallback
                 if scene not in SCENES:
                     scene = "connections"
+                scene, show = resolve_scene(message, scene)
+                opened, opened_show = scene, show
                 header_sent = True
                 yield {
                     "type": "stage",
                     "voice": voice,
                     "scene": scene,
-                    "show": shows_for(scene),
+                    "show": show,
                 }
                 if speech:
                     yield {"type": "text", "text": speech}
@@ -286,7 +351,9 @@ def stream_events(avatar_id, message, history, github_note=""):
 
     if not header_sent:
         voice, scene, speech = fallback, "connections", re.sub(r"\s+", " ", raw).strip(" |")
-        yield {"type": "stage", "voice": voice, "scene": scene, "show": shows_for(scene)}
+        scene, show = resolve_scene(message, scene)
+        opened, opened_show = scene, show
+        yield {"type": "stage", "voice": voice, "scene": scene, "show": show}
         if speech:
             yield {"type": "text", "text": speech}
     else:
@@ -294,11 +361,8 @@ def stream_events(avatar_id, message, history, github_note=""):
         voice = preferred if preferred in AVATARS else raw.split("|", 1)[0].strip().lower()
         if voice not in AVATARS:
             voice = fallback
-        scene = raw.split("|", 2)[1].strip().lower()
-        if scene not in SCENES:
-            scene = "connections"
     speech = _clean_speech(speech)
     speech = re.sub(r"\buser\b", "visitor", speech, flags=re.I)
     if not speech:
         raise RuntimeError("The model returned an empty answer.")
-    yield {"type": "speech", "voice": voice, "scene": scene, "show": shows_for(scene), "say": speech}
+    yield {"type": "speech", "voice": voice, "scene": opened, "show": opened_show, "say": speech}
