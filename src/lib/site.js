@@ -1,4 +1,4 @@
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://interactiveportfolio-three.vercel.app").replace(/\/$/, "")
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.ayushhh.me").replace(/\/$/, "")
 
 export const site = {
   name: "Ayush Agrawal",
