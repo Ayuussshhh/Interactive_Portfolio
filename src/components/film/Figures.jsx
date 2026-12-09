@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react"
 
 const scenes = {
-  atlas: Atlas,
+  hunch: Hunch,
+  mandate: Mandate,
   lab: Lab,
   syzygy: Syzygy,
   schemarisk: SchemaRisk,
@@ -23,7 +24,8 @@ const scenes = {
 }
 
 const captions = {
-  atlas: "A laptop searches the files on this machine by the sentence, then opens the passage.",
+  hunch: "Hunch runs one phrase as a keyword search and a meaning search, fuses the two, and opens the passage on this machine.",
+  mandate: "An owner rule becomes a policy. An agent proposes a cart, the policy decides, and only the approved cart is paid.",
   lab: "An SAP screen and a laptop log stay tied together: the failure, the reason, and the retry.",
   syzygy: "Notes for the service, the function, the test, and the owner. A pull request stops when the test is missing.",
   schemarisk: "One SQL statement leaves a small database and gets two verdicts in the terminal, one per Postgres version.",
@@ -43,7 +45,8 @@ const captions = {
 }
 
 const stories = {
-  atlas: ["Files on the machine", "He types the sentence", "The passage opens"],
+  hunch: ["Files on this machine", "Two searches run", "The passage opens"],
+  mandate: ["The owner sets a rule", "An agent proposes a cart", "The policy decides the payment"],
   lab: ["The SAP call fails", "The reason crosses", "The log keeps it"],
   syzygy: ["The notes are written", "The pull request opens", "The missing test blocks it"],
   schemarisk: ["The SQL leaves the database", "Postgres 10 calls it a rewrite", "Postgres 11 calls it metadata"],
@@ -81,13 +84,12 @@ export function Illustration({ id }) {
 function useBeat(count, id) {
   const [beat, setBeat] = useState(0)
   useEffect(() => {
-    setBeat(0)
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (reduce) return undefined
     const timer = window.setInterval(() => setBeat((value) => (value + 1) % count), 1900)
     return () => window.clearInterval(timer)
   }, [count, id])
-  return beat
+  return beat % count
 }
 
 function Story({ steps, beat }) {
@@ -105,25 +107,74 @@ function lit(beat, from) {
   return { opacity: beat >= from ? 1 : 0.12 }
 }
 
-function Atlas({ beat }) {
+function Hunch({ beat }) {
   return (
     <g>
       <g style={lit(beat, 0)}>
-        <Doc x={28} y={48} title="brief.pdf" />
-        <Doc x={86} y={86} title="notes.md" />
-        <Doc x={40} y={168} title="deck.pptx" />
+        <Doc x={28} y={44} title="repairs.pdf" />
+        <Doc x={92} y={84} title="notes.md" delay="-0.8s" />
+        <Doc x={36} y={150} title="deck.pptx" delay="-1.6s" />
+        <Doc x={112} y={176} title="memo.wav" delay="-2.4s" />
       </g>
-      <Laptop x={250} y={28} w={500} h={340} title="Atlas">
-        <rect className="field" x="16" y="16" width="440" height="40" rx="8" />
-        <text className="type" x="30" y="42">{beat >= 1 ? "the sentence he remembers" : ""}</text>
-        {beat === 1 && <rect className="caret" x="268" y="26" width="2" height="20" />}
-        <g style={lit(beat, 2)}>
-          <rect className="hit" x="16" y="76" width="440" height="120" rx="8" />
-          <text className="type strong" x="32" y="124">WITH cte AS ( … the passage … )</text>
-          <text className="quiet" x="32" y="156">notes.sql · page 4 · on this machine</text>
+      <Laptop x={250} y={24} w={510} h={344} title="Hunch · Spotlight">
+        <rect className="searchbox" x="16" y="14" width="454" height="38" rx="8" />
+        <text className="type" x="30" y="38">{beat >= 1 ? "fix a leaking sink" : ""}</text>
+        {beat === 0 && <rect className="caret" x="30" y="23" width="2" height="20" />}
+        <g style={lit(beat, 1)}>
+          <rect className="lane" x="16" y="64" width="220" height="40" rx="6" />
+          <text className="cap" x="28" y="80">keyword · fts5</text>
+          <text className="quiet" x="28" y="96">the exact words</text>
+          <rect className="lane" x="250" y="64" width="220" height="40" rx="6" />
+          <text className="cap" x="262" y="80">meaning · embeddinggemma</text>
+          <text className="quiet" x="262" y="96">what it means</text>
         </g>
-        <text className="quiet" x="16" y="236">not the filename. the passage.</text>
+        <g style={lit(beat, 2)}>
+          <rect className="hit" x="16" y="118" width="454" height="96" rx="8" />
+          <text className="type strong" x="32" y="152">“… replace the worn washer …”</text>
+          <text className="quiet" x="32" y="180">repairs.pdf · page 4 · both searches agree</text>
+          <text className="quiet" x="32" y="200">fused rank 1</text>
+        </g>
+        <text className="quiet" x="16" y="248">not the filename. the passage. nothing leaves the machine.</text>
       </Laptop>
+    </g>
+  )
+}
+
+function Mandate({ beat }) {
+  return (
+    <g>
+      <Note x={24} y={52} w={190} h={92} kicker="owner rule" body="supplies under ₹5,000" />
+      <Frame x={24} y={176} w={190} h={150} title="agent">
+        <text className="type" x="8" y="22" style={lit(beat, 1)}>proposes a cart</text>
+        <g style={lit(beat, 1)}>
+          <rect className="row" x="8" y="34" width="150" height="24" rx="4" />
+          <text className="quiet" x="16" y="51">3 items · ₹4,200</text>
+        </g>
+      </Frame>
+      <g style={lit(beat, 1)}>
+        <path className="wire" d="M214 98 H270" />
+        <path className="wire" d="M214 250 H270" />
+      </g>
+      <Frame x={270} y={60} w={250} h={270} title="policy · deterministic">
+        <text className="type" x="12" y="30">evaluate the cart</text>
+        <g style={lit(beat, 2)}>
+          <rect className="row ok" x="12" y="46" width="200" height="32" rx="4" />
+          <text className="type" x="24" y="67">approved · signed</text>
+          <rect className="row bad" x="12" y="90" width="200" height="32" rx="4" />
+          <text className="type" x="24" y="111">cart changed · void</text>
+          <text className="quiet" x="12" y="160">the model does not decide</text>
+        </g>
+      </Frame>
+      <path className="wire" d="M520 196 H560" style={lit(beat, 2)} />
+      <circle className="packet" cx="520" cy="196" r="5" style={lit(beat, 2)} />
+      <Frame x={560} y={96} w={210} h={200} title="payment">
+        <g style={lit(beat, 2)}>
+          <text className="type" x="12" y="34">authorize</text>
+          <text className="type" x="12" y="60">capture</text>
+          <text className="quiet" x="12" y="104">only the approved cart</text>
+          <text className="quiet" x="12" y="124">never an agent tool</text>
+        </g>
+      </Frame>
     </g>
   )
 }

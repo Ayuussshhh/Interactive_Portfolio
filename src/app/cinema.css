@@ -131,34 +131,97 @@
 
 .intro figure { margin: 0; }
 
-.brand-plate {
+.now-plate {
   display: grid;
-  align-content: end;
-  justify-items: start;
-  gap: 0.4rem;
+  align-content: space-between;
+  gap: 1.4rem;
   min-height: min(36rem, 74vh);
-  padding: 1.6rem;
+  padding: 1.5rem;
   border-radius: 1.15rem;
   border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 30% 38%, rgba(215, 255, 74, 0.2), transparent 16rem),
-    #0c0b0a;
+    radial-gradient(circle at 20% 0%, rgba(215, 255, 74, 0.14), transparent 18rem),
+    rgba(12, 11, 10, 0.92);
 }
 
-.brand-plate span {
+.now-plate h2 {
+  margin: 0.35rem 0 0;
   font-family: var(--font-news), Georgia, serif;
-  font-size: clamp(6rem, 14vw, 11rem);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
   font-weight: 500;
-  letter-spacing: -0.07em;
-  line-height: 0.8;
-  color: #d7ff4a;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
-.brand-plate small {
-  color: var(--faint);
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
+.now-plate ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.now-plate li {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.now-plate li button {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.9rem 4.2rem 0.9rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.now-plate li button:hover strong { color: var(--tint); }
+
+.now-plate li a {
+  position: absolute;
+  top: 0.9rem;
+  right: 0;
+  color: var(--tint);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.now-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--faint);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.now-status::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 10px var(--tint);
+}
+
+.now-plate strong {
+  font-family: var(--font-news), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: color 180ms ease;
+}
+
+.now-plate small {
+  color: var(--soft);
+  font-size: 0.86rem;
+  line-height: 1.4;
 }
 
 .intro h1 {
@@ -485,6 +548,65 @@
 
 .stack { margin-top: 0.8rem; }
 
+.feature-copy .status-pill {
+  align-self: flex-start;
+  margin: 0 0 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--tint) 55%, transparent);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  color: var(--tint);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.points {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 2px;
+  background: var(--tint);
+}
+
+.reel-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.reel-step button {
+  border: 0;
+  background: transparent;
+  padding: 0.3rem 0;
+  color: var(--faint);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.reel-step button:hover { color: var(--ink); }
+
 .feature-actions,
 .tickets,
 .booth-voice,
@@ -779,7 +901,8 @@ button:disabled { opacity: 0.55; cursor: wait; }
 .figure .base { fill: #2c2a26; stroke: rgba(246, 241, 231, 0.28); }
 .figure .hinge { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 2; }
 .figure .seat { fill: rgba(0, 0, 0, 0.35); stroke: none; }
-.figure .field,
+.figure .searchbox,
+.figure .lane,
 .figure .hit,
 .figure .row,
 .figure .dropzone,
@@ -982,7 +1105,7 @@ button:disabled { opacity: 0.55; cursor: wait; }
     grid-template-columns: 1fr;
   }
 
-  .brand-plate { min-height: 18rem; }
+  .now-plate { min-height: 0; }
 
   .cinema-bar nav { justify-self: start; }
   .aperture { min-height: 0; }
@@ -1105,10 +1228,10 @@ button:disabled { opacity: 0.55; cursor: wait; }
 .filebox-svg .pointer { fill: #1c1915; }
 
 @media (max-width: 680px) {
-  .filebox-svg { height: 16rem; }
+  .filebox-svg { height: auto; }
 }
 
-.field {
+.ascii-field {
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -1180,3 +1303,97 @@ button:disabled { opacity: 0.55; cursor: wait; }
 }
 @keyframes rise { from { transform: scaleY(0.05); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lift { 50% { transform: translateY(-18px); } }
+
+.project-index {
+  display: grid;
+  gap: 1.6rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.index-group > p { margin-bottom: 0.6rem; }
+
+.project-index ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-index button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "num title year"
+    "line line line";
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: rgba(10, 9, 8, 0.82);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.project-index button:hover,
+.project-index button:focus-visible {
+  border-color: color-mix(in srgb, var(--tint) 70%, transparent);
+  transform: translateY(-2px);
+}
+
+.project-index button.is-open {
+  border-color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 10%, rgba(10, 9, 8, 0.9));
+}
+
+.project-index button span {
+  grid-area: num;
+  color: var(--tint);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+
+.project-index button strong {
+  grid-area: title;
+  font-family: var(--font-news), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.project-index button em {
+  grid-area: year;
+  color: var(--faint);
+  font-size: 0.7rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+.project-index button small {
+  grid-area: line;
+  color: var(--soft);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-index button { transition: none; }
+  .project-index button:hover { transform: none; }
+}
+
+@media (max-width: 900px) {
+  .intro .now-plate { order: 2; }
+}
+
+@media (max-width: 640px) {
+  .cast,
+  .rovers { display: none; }
+  .cinema-bar small { display: none; }
+}

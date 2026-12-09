@@ -2,25 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 
-const jobs = {
-  search: ["open the file he remembers", "lift the matching page", "leave the index on the machine"],
-  log: ["pull the cut-off reason", "stamp who was there", "colour the failure"],
-  graph: ["trace the downstream break", "block the missing proof", "let the model only explain"],
-  score: ["score the migration", "mark the rewrite", "hold it for review"],
-  gate: ["read the untrusted file", "choose quarantine", "write the verdict"],
-  transfer: ["find the other machine", "send it across the room", "skip the cloud"],
-  voice: ["hear the question", "keep the answer back"],
-  ticket: ["confirm the payment", "print the ticket"],
-  face: ["match the face", "write the audit"],
-  flight: ["build the frame", "hold it in the wind"],
-  buddy: ["shape the product", "stay with what is public"],
-  shelf: ["shelve the tool"],
-  shop: ["leave the page honest"],
-  phone: ["open the java work"],
-  council: ["name the win", "skip the missing design"],
-  page: ["mark the earlier site"],
-}
-
 const cast = [
   { id: "situation", name: "Situation", color: "#e23d32" },
   { id: "decision", name: "Decision", color: "#2f6bff" },
@@ -28,12 +9,11 @@ const cast = [
   { id: "ayush", name: "Ayush", color: "#f6f1e7" },
 ]
 
-export default function Play({ reel, phase, voice, line, onOpen, onWatch }) {
+export default function Play({ reel, phase, voice, onOpen, onWatch }) {
   const canvasRef = useRef(null)
   const [tick, setTick] = useState(0)
   const [viewport, setViewport] = useState(null)
   const [stride, setStride] = useState(0)
-  const [typed, setTyped] = useState("")
   const [marks, setMarks] = useState([])
   const marksRef = useRef([])
   const held = useRef(0)
@@ -43,8 +23,6 @@ export default function Play({ reel, phase, voice, line, onOpen, onWatch }) {
   const editor = speaking
     ? cast.find((agent) => agent.id === voice) || cast[3]
     : cast[tick % cast.length]
-  const lines = jobs[reel.kind] || jobs.page
-  const script = speaking && line ? line : lines[tick % lines.length]
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -65,17 +43,6 @@ export default function Play({ reel, phase, voice, line, onOpen, onWatch }) {
     const timer = window.setInterval(() => setTick((value) => value + 1), 2600)
     return () => window.clearInterval(timer)
   }, [speaking, reel.id])
-
-  useEffect(() => {
-    setTyped("")
-    let index = 0
-    const timer = window.setInterval(() => {
-      index += 1
-      setTyped(script.slice(0, index))
-      if (index >= script.length) window.clearInterval(timer)
-    }, speaking ? 16 : 26)
-    return () => window.clearInterval(timer)
-  }, [script, speaking, reel.id])
 
   useEffect(() => {
     const hold = () => { held.current = Date.now() }
@@ -182,7 +149,7 @@ export default function Play({ reel, phase, voice, line, onOpen, onWatch }) {
     const index = cast.findIndex((item) => item.id === agent.id)
     if (!viewport) return { left: 8, top: 140 + index * 52 }
     const leftLane = index % 2 === 0
-    const x = leftLane ? 10 : viewport.width - 108
+    const x = leftLane ? 10 : viewport.width - 92
     const down = [0.2, 0.38, 0.56, 0.74]
     const up = [0.74, 0.56, 0.38, 0.2]
     const stops = leftLane ? down : up
@@ -195,7 +162,7 @@ export default function Play({ reel, phase, voice, line, onOpen, onWatch }) {
 
   return (
     <>
-      <canvas ref={canvasRef} className="field" aria-hidden />
+      <canvas ref={canvasRef} className="ascii-field" aria-hidden />
       <div className="rovers" aria-hidden>
         <i /><i /><i /><i />
       </div>

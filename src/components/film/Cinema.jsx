@@ -1,7 +1,8 @@
 ﻿"use client"
 
+import Link from "next/link"
 import { useEffect, useState } from "react"
-import { prompts, reelById, reels } from "@/content/reels"
+import { now, prompts, reelById, reels } from "@/content/reels"
 import { useAsk } from "./Ask"
 import Play from "./Play"
 import { Illustration } from "./Figures"
@@ -45,6 +46,20 @@ export default function Cinema() {
     if (window.location.hash !== hash) history.pushState(null, "", hash)
   }
 
+  useEffect(() => {
+    if (index < 0) return undefined
+    const onKey = (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+      const tag = event.target?.tagName
+      if (tag === "INPUT" || tag === "TEXTAREA" || event.target?.isContentEditable) return
+      if (event.key === "ArrowRight") cut(reels[(index + 1) % reels.length].id)
+      if (event.key === "ArrowLeft") cut(reels[(index - 1 + reels.length) % reels.length].id)
+      if (event.key === "Escape") home()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  })
+
   function home() {
     setId(null)
     setWatched(null)
@@ -71,21 +86,21 @@ export default function Cinema() {
         reel={field}
         phase={ask.phase}
         voice={ask.avatar}
-        line={caption || reel?.line || ""}
         onOpen={cut}
         onWatch={setWatched}
       />
       <div className="cinema-grain" aria-hidden />
       <header className="cinema-bar" data-station="name">
-        <a href="/" onClick={(event) => { event.preventDefault(); home() }}>
+        <Link href="/" onClick={(event) => { event.preventDefault(); home() }}>
           <span>AA</span>
           <strong>Ayush Agrawal</strong>
           <small>Software engineer · Indore</small>
-        </a>
+        </Link>
         <p>{reel ? <>Now playing <b>{reel.number}</b> / {String(reels.length).padStart(2, "0")}</> : "Introduction"}</p>
         <nav>
           <a href="https://github.com/Ayuussshhh" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/ayush-agrawal-869940290" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="#index">Index</a>
         </nav>
       </header>
 
@@ -101,7 +116,7 @@ export default function Cinema() {
           <div className="aperture" data-station="stage">
             <Illustration id={reel.id} />
             <div className="lower-third">
-              <p className="reel-kicker">{reel.role} · {reel.year}</p>
+              <p className="reel-kicker">{reel.role} · {reel.year}{reel.formerly ? ` · formerly ${reel.formerly}` : ""}</p>
               <h1>{reel.title}</h1>
               {caption ? (
                 <p className="reel-line subtitle" aria-live="polite">
@@ -114,14 +129,33 @@ export default function Cinema() {
             </div>
           </div>
           <div className="feature-copy" data-station="copy">
+            {reel.status && <p className="status-pill">{reel.status}</p>}
             {!caption && <p>{reel.body}</p>}
+            {!caption && reel.points?.length > 0 && (
+              <ul className="points">
+                {reel.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            )}
             <p className="stack">{reel.stack}</p>
             <div className="feature-actions">
-              {reel.href && <a href={reel.href} target="_blank" rel="noreferrer">Open the reel ↗</a>}
+              {reel.site && <a href={reel.site} target="_blank" rel="noreferrer">Live site ↗</a>}
+              {reel.href && (
+                <a href={reel.href} target="_blank" rel="noreferrer">
+                  {reel.href.includes("github.com") ? "Source ↗" : "Visit ↗"}
+                </a>
+              )}
               <button type="button" onClick={() => ask.submit(`Why did you build ${reel.title}, and what was the problem?`, "ayush")} disabled={ask.busy}>
                 {ask.busy ? "Reading…" : "Hear this one"}
               </button>
             </div>
+            <nav className="reel-step" aria-label="Move between projects">
+              <button type="button" onClick={() => cut(reels[(index - 1 + reels.length) % reels.length].id)}>
+                ← {reels[(index - 1 + reels.length) % reels.length].title}
+              </button>
+              <button type="button" onClick={() => cut(reels[(index + 1) % reels.length].id)}>
+                {reels[(index + 1) % reels.length].title} →
+              </button>
+            </nav>
           </div>
         </article>
         ) : (
@@ -130,7 +164,8 @@ export default function Cinema() {
             label={label}
             writing={writing}
             setWriting={setWriting}
-            onStart={() => cut("atlas")}
+            onStart={() => cut("hunch")}
+            onOpen={cut}
             onPrompt={askPrompt}
           />
         )}
@@ -138,12 +173,13 @@ export default function Cinema() {
 
       <section className="library" id="work" aria-label="Every public project" data-station="strip">
         <FolderBox
-          label="The work"
+          label="Pull a folder"
           items={reels}
           openId={reel?.id || ""}
           watched={watched}
           onPick={cut}
         />
+        <ProjectIndex openId={reel?.id || ""} onPick={cut} />
       </section>
 
       <footer className="booth" data-station="decisions">
@@ -186,20 +222,37 @@ export default function Cinema() {
             <button type="submit" disabled={ask.busy || !ask.draft.trim()}>Ask</button>
           </form>
         )}
-        <p className="booth-meta">{reel ? `${index + 1} of ${reels.length}` : "Introduction"} · Open to work · Indore · Agents can open a project and speak. They can’t invent a client or a number.</p>
+        <p className="booth-meta">{reel ? `${index + 1} of ${reels.length} · ← → to move` : "Introduction"} · Open to work · Indore · Agents can open a project and speak. They can’t invent a client or a number.</p>
       </footer>
     </div>
   )
 }
 
-function Intro({ ask, label, writing, setWriting, onStart, onPrompt }) {
+function Intro({ ask, label, writing, setWriting, onStart, onOpen, onPrompt }) {
   const line = ask.scene?.line || ask.heard
   return (
     <section className="intro">
-      <figure className="brand-plate">
-        <span>AA</span>
-        <small>Indore</small>
-      </figure>
+      <aside className="now-plate" aria-labelledby="now-title">
+        <div>
+          <p className="reel-kicker">Right now</p>
+          <h2 id="now-title">What I am building</h2>
+        </div>
+        <ul>
+          {now.map((id) => {
+            const item = reelById(id)
+            return (
+              <li key={id} style={{ "--tint": item.tint }}>
+                <button type="button" onClick={() => onOpen(id)}>
+                  <span className="now-status">{item.status}</span>
+                  <strong>{item.title}</strong>
+                  <small>{item.line}</small>
+                </button>
+                {item.site && <a href={item.site} target="_blank" rel="noreferrer">Live ↗</a>}
+              </li>
+            )
+          })}
+        </ul>
+      </aside>
       <div>
         <p className="reel-kicker">Software engineer · Indore · Open to work</p>
         <h1>Ayush Agrawal</h1>
@@ -252,15 +305,51 @@ function Intro({ ask, label, writing, setWriting, onStart, onPrompt }) {
           <article>
             <p className="reel-kicker">By yourself</p>
             <h2>Open the folders.</h2>
-            <p>Each folder is a project. Nothing speaks unless you ask. The gold folder is the one you are reading.</p>
+            <p>Each folder is a project. Nothing speaks unless you ask. Use ← and → to move between them.</p>
             <div className="intro-actions">
-              <button type="button" onClick={onStart}>Start with Atlas</button>
-              <a href="#work">The folders</a>
+              <button type="button" onClick={onStart}>Start with Hunch</button>
+              <a href="#index">See all {reels.length}</a>
             </div>
           </article>
         </div>
       </div>
     </section>
+  )
+}
+
+function ProjectIndex({ openId, onPick }) {
+  const groups = [
+    { id: "feature", label: "The work" },
+    { id: "archive", label: "Early work" },
+  ]
+  return (
+    <div className="project-index" id="index">
+      {groups.map((group) => (
+        <div key={group.id} className="index-group">
+          <p className="reel-kicker">{group.label}</p>
+          <ol>
+            {reels.filter((item) => item.group === group.id).map((item) => (
+              <li key={item.id} style={{ "--tint": item.tint }}>
+                <button
+                  type="button"
+                  className={item.id === openId ? "is-open" : ""}
+                  aria-current={item.id === openId ? "true" : undefined}
+                  onClick={() => {
+                    onPick(item.id)
+                    window.scrollTo({ top: 0, behavior: "smooth" })
+                  }}
+                >
+                  <span>{item.number}</span>
+                  <strong>{item.title}</strong>
+                  <small>{item.line}</small>
+                  <em>{item.year}</em>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -271,7 +360,7 @@ function FolderBox({ label, items, openId, watched, onPick }) {
   return (
     <div className="filebox" role="group" aria-label={label}>
       <p>{label}</p>
-      <svg className="filebox-svg" viewBox="0 0 1000 560">
+      <svg className="filebox-svg" viewBox="0 190 1000 340">
         <ellipse className="cast-shadow" cx="500" cy="500" rx="290" ry="16" />
         <g transform="translate(500 392)">
           <rect className="slab" x="-360" y="-8" width="740" height="150" rx="46" transform="skewX(-10) translate(16 6)" />

@@ -3,7 +3,7 @@ export const avatars = [
     id: "situation",
     name: "Situation",
     duty: "The moment he was stuck, and what happened next.",
-    prompt: "What was he stuck on when Atlas started?",
+    prompt: "What was he stuck on when Hunch started?",
     color: "#8f3d32",
   },
   {
