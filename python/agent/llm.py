@@ -63,7 +63,7 @@ def complete(avatar_id, message, history):
         "Do not guess a number, a date, a teammate, a client name, or a motive.\n"
         "Do not say you are a language model.\n"
         "Return one JSON object and nothing else, in this shape:\n"
-        '{"say":"the spoken answer","voice":"decision","scene":"atlas","show":["atlas"]}\n'
+        '{"say":"the spoken answer","voice":"decision","scene":"hunch","show":["hunch"]}\n'
         "say is three or four spoken sentences, under 90 words, no lists. "
         "A hiring question needs the method and two concrete projects, not praise.\n"
         "scene tells the screen where to cut. It must be one of: "
@@ -154,7 +154,7 @@ def _parse(raw, preferred, message=""):
 
 
 SCENES = {
-    "atlas", "lab", "syzygy", "schemarisk", "schemaflow", "promptguard",
+    "hunch", "mandate", "lab", "syzygy", "schemarisk", "schemaflow", "promptguard",
     "quickdrop", "studious", "citronics", "camera", "drone", "lazur",
     "aura", "pyshop", "android", "agents", "site",
     "connections",
@@ -171,7 +171,8 @@ _PROJECT_NAMES = (
     ("camera", ("facetrace", "face trace")),
     ("drone", ("drone ide", "drone")),
     ("lazur", ("lazur",)),
-    ("atlas", ("atlas",)),
+    ("hunch", ("hunch", "atlas")),
+    ("mandate", ("mandate", "payment agents", "payment agent")),
     ("lab", ("express solutions", "sap")),
     ("aura", ("aura",)),
     ("pyshop", ("pyshop", "py shop")),
@@ -182,13 +183,13 @@ _PROJECT_NAMES = (
 
 SCENE_RULES = (
     "If the visitor names a project, scene must be that id. "
-    "StudiousAI, Studious AI, StudiosAI, and Studios AI are studious, never atlas. "
+    "StudiousAI, Studious AI, StudiosAI, and Studios AI are studious, never hunch. "
     "SchemaFlow and NewBase are schemaflow. SchemaRisk is schemarisk. "
     "FaceTrace is camera. SAP and Express Solutions are lab. "
     "Quickdrop is quickdrop. Syzygy and Graph Hacks are syzygy. "
     "PromptGuard is promptguard. Citronics is citronics. Lazur is lazur. "
     "Drone is drone. Aura is aura. PyShop is pyshop. Android is android. "
-    "Hackwave and Product Council are agents. Final site is site. Atlas is atlas."
+    "Hackwave and Product Council are agents. Final site is site. Hunch and Atlas are hunch. Mandate and Payment agents are mandate."
 )
 
 
@@ -232,7 +233,7 @@ def _clean_speech(text):
 
 def shows_for(scene):
     if scene == "connections":
-        return ["atlas", "syzygy", "schemarisk", "promptguard"]
+        return ["hunch", "syzygy", "schemarisk", "promptguard"]
     if scene in SCENES:
         return [scene]
     return []
