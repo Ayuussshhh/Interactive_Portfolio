@@ -999,14 +999,14 @@ button:disabled { opacity: 0.55; cursor: wait; }
 .perches i[data-perch="c"] { right: 0.55rem; top: 32vh; }
 .perches i[data-perch="d"] { right: 0.55rem; top: 54vh; }
 
+/* One centred page width for every band; backgrounds and borders stay full-bleed. */
 .cinema-bar,
 .screen,
-.booth {
-  padding-left: 6.4rem;
-  padding-right: 6.4rem;
+.booth,
+.library {
+  padding-left: max(6.4rem, calc((100% - 1320px) / 2));
+  padding-right: max(6.4rem, calc((100% - 1320px) / 2));
 }
-
-.library { padding-left: 6.4rem; padding-right: 6.4rem; }
 
 @media (max-width: 640px) {
   .cinema-bar,
@@ -1155,13 +1155,13 @@ button:disabled { opacity: 0.55; cursor: wait; }
 .library {
   position: relative;
   z-index: 1;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 1rem 0.5rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.5rem;
 }
 
 .filebox p {
-  margin: 0 0 -0.2rem 1.2rem;
+  margin: 0 0 -0.2rem;
+  text-align: center;
   color: var(--faint);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
@@ -1170,7 +1170,7 @@ button:disabled { opacity: 0.55; cursor: wait; }
 
 .filebox-svg {
   display: block;
-  width: min(100%, 920px);
+  width: min(100%, 720px);
   height: auto;
   margin: 0 auto;
   overflow: visible;
@@ -1314,7 +1314,7 @@ button:disabled { opacity: 0.55; cursor: wait; }
 
 .project-index ol {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
   gap: 0.6rem;
   margin: 0;
   padding: 0;

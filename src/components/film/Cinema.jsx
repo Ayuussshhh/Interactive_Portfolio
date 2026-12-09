@@ -183,13 +183,13 @@ export default function Cinema() {
       </section>
 
       <footer className="booth" data-station="decisions">
-        <div className="tickets">
+        {reel && <div className="tickets">
           {prompts.map((item) => (
             <button key={item.label} type="button" onClick={() => askPrompt(item)} disabled={ask.busy}>
               {item.label}
             </button>
           ))}
-        </div>
+        </div>}
         <div className="booth-voice">
           {ask.hint && <p className="booth-hint" role="status">{ask.hint}</p>}
           <button

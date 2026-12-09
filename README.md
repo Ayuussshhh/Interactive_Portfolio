@@ -2,7 +2,7 @@
 
 An interactive portfolio. Each project is a "reel" with its own animated scene. A visitor can open the reels by hand, or speak to a voice agent that answers from a fixed record and opens the matching reel while it talks.
 
-Live: https://interactiveportfolio-three.vercel.app
+Live: https://www.ayushhh.me
 
 ## What is on the page
 
