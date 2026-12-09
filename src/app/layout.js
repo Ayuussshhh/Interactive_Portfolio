@@ -1,17 +1,22 @@
-import { Inter, Newsreader } from "next/font/google"
+import localFont from "next/font/local"
 import { site, siteUrl } from "@/lib/site"
 import "./globals.css"
 import "./cinema.css"
 
-const inter = Inter({
-  subsets: ["latin"],
+// Self-hosted variable fonts (SIL Open Font License), so builds never fetch from Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-inter",
+  display: "swap",
 })
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/newsreader-italic.woff2", weight: "200 800", style: "italic" },
+  ],
   variable: "--font-news",
   display: "swap",
 })
