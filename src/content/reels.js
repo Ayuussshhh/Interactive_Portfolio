@@ -1,35 +1,46 @@
-export const reels = [
+const reelList = [
   {
-    id: "atlas",
-    number: "01",
-    title: "Atlas",
+    id: "hunch",
+    title: "Hunch",
     year: "2026",
     role: "Built alone",
+    status: "Shipping",
     group: "feature",
     kind: "search",
     tint: "#d7ff4a",
-    line: "Search starts from the sentence he remembers, not the filename.",
-    body: "A local desktop index over PDF, Word, PowerPoint, code, and markdown. The result is the passage, the file, and the page. The index stays on the machine.",
-    stack: "Rust, Tauri, React, SQLite",
-    href: "https://github.com/Keystones-Lab/Atlas",
+    line: "Find the file you half remember, by what it says, not what it is called.",
+    body: "A Windows desktop app that searches inside documents, PDFs, slides, photos, and recordings. Every query runs twice, once for the exact words and once for the meaning, and the two rankings are fused. Nothing leaves the machine.",
+    points: [
+      "Keyword search in SQLite FTS5 and meaning search with Google's EmbeddingGemma, merged by Reciprocal Rank Fusion",
+      "Text, images, audio, and sampled video frames, indexed incrementally on the PC",
+      "Spotlight from a global shortcut, a focus history, and live machine meters",
+    ],
+    stack: "Rust, Tauri, React, SQLite FTS5, EmbeddingGemma",
+    href: "https://github.com/Ayuussshhh/hunch_working",
+    site: "https://hunchworkin.vercel.app",
+    formerly: "Atlas",
   },
   {
     id: "lab",
-    number: "02",
     title: "R&D log",
     year: "2025—now",
     role: "Express Solutions Lab",
+    status: "Since April 2025",
     group: "feature",
     kind: "log",
     tint: "#ffb15a",
     line: "A failed SAP call kept the whole reason, the time, and the person.",
     body: "Research and development intern in Indore since April 2025. SAP Business One, ERP workflows, and product work in Next.js and PostgreSQL. The client stays confidential.",
+    points: [
+      "A Next.js log for SAP Business One calls: thirty operations a page, outcome in colour, time and person on every error",
+      "Payable, receivable, banking reconciliation, and portal workflows walked end to end",
+      "Thirty to forty bugs, including crashes, found and resolved",
+    ],
     stack: "SAP Business One, Next.js, PostgreSQL",
     href: "https://expresssolutionslab.com",
   },
   {
     id: "syzygy",
-    number: "03",
     title: "Syzygy",
     year: "2026",
     role: "With Bhavik Joshi",
@@ -38,12 +49,16 @@ export const reels = [
     tint: "#7ec8ff",
     line: "The graph blocks a change when the downstream proof is missing.",
     body: "Services, functions, tests, and owners live in FalkorDB. The model may explain the verdict. It cannot overrule a missing test.",
+    points: [
+      "Services, functions, tests, and owners mapped in FalkorDB",
+      "One missing proof blocks the change and draws the dependency path",
+      "The model explains the verdict through OpenRouter. It cannot overrule it",
+    ],
     stack: "FalkorDB, Python, FastAPI",
     href: "https://github.com/Bhav-ikkk/GraphHacks",
   },
   {
     id: "schemarisk",
-    number: "04",
     title: "SchemaRisk",
     year: "2026",
     role: "Built largely alone",
@@ -52,12 +67,16 @@ export const reels = [
     tint: "#ff8b72",
     line: "A migration is scored before it touches PostgreSQL.",
     body: "Nine version-aware rules in a Rust CLI and library, published on crates.io. The same SQL can mean a rewrite on PostgreSQL 10 and a metadata change on 11.",
+    points: [
+      "Parses the SQL and applies rules R01 to R09 before anything runs",
+      "Knows that PostgreSQL 10 and 11+ treat the same migration differently",
+      "Can suggest a safer rewrite. Published on crates.io",
+    ],
     stack: "Rust, sqlparser, PostgreSQL",
     href: "https://github.com/Keystones-Lab/Schema-risk",
   },
   {
     id: "schemaflow",
-    number: "05",
     title: "SchemaFlow",
     year: "2026",
     role: "Screen and backend",
@@ -71,7 +90,6 @@ export const reels = [
   },
   {
     id: "promptguard",
-    number: "06",
     title: "PromptGuard",
     year: "2026",
     role: "ET AI Hackathon · Phase 2",
@@ -80,12 +98,35 @@ export const reels = [
     tint: "#ff5d4a",
     line: "Untrusted text is allowed, sanitized, quarantined, or blocked.",
     body: "Phase 2 of the ET AI Hackathon Agentic Edition. Deterministic checks and a transformer write every verdict. Tool calls are checked too.",
+    points: [
+      "Two detection layers: one deterministic, one a transformer",
+      "Tool calls are checked, not just text",
+      "An evaluation suite, including an offline simulation",
+    ],
     stack: "Python, FastAPI, Transformers",
     href: "https://github.com/Ayuussshhh/ETAI-hackathon",
   },
   {
+    id: "mandate",
+    title: "Mandate",
+    year: "2026",
+    role: "Built alone",
+    status: "Building · engine v0.8",
+    group: "feature",
+    kind: "mandate",
+    tint: "#6ef0d2",
+    line: "An agent may prepare the cart. A deterministic policy decides whether it gets paid.",
+    body: "An owner writes a purchase rule in plain language. It compiles into a policy, and an ambiguous rule cannot be activated. A published agent proposes a cart, the policy evaluates it, and a payment is created only from a valid approval.",
+    points: [
+      "If the cart changes after approval, the payment voids with intent_mismatch instead of capturing",
+      "The payment provider is never an agent tool; policy evaluation stays deterministic",
+      "Every policy, catalog save, and agent version is a revision in PostgreSQL",
+    ],
+    stack: "Python, FastAPI, LangGraph, PostgreSQL",
+    href: "https://github.com/Ayuussshhh/Payment_agents",
+  },
+  {
     id: "quickdrop",
-    number: "07",
     title: "Quickdrop",
     year: "2026",
     role: "Built for Windows",
@@ -99,10 +140,10 @@ export const reels = [
   },
   {
     id: "studious",
-    number: "08",
     title: "StudiousAI",
     year: "2026",
     role: "In progress",
+    status: "In progress",
     group: "feature",
     kind: "voice",
     tint: "#c9a6ff",
@@ -113,7 +154,6 @@ export const reels = [
   },
   {
     id: "citronics",
-    number: "09",
     title: "Citronics",
     year: "2026",
     role: "With Bhavik Joshi and Kanchan Sharma",
@@ -127,7 +167,6 @@ export const reels = [
   },
   {
     id: "camera",
-    number: "10",
     title: "FaceTrace",
     year: "2026",
     role: "Attendance platform",
@@ -141,7 +180,6 @@ export const reels = [
   },
   {
     id: "drone",
-    number: "11",
     title: "Drone IDE",
     year: "2026",
     role: "Builder and simulation",
@@ -155,10 +193,10 @@ export const reels = [
   },
   {
     id: "lazur",
-    number: "12",
     title: "Lazur",
     year: "Now",
     role: "Co-founder",
+    status: "Co-founding",
     group: "feature",
     kind: "buddy",
     tint: "#b8ff6a",
@@ -169,7 +207,6 @@ export const reels = [
   },
   {
     id: "aura",
-    number: "13",
     title: "Aura",
     year: "2024",
     role: "Early web",
@@ -183,7 +220,6 @@ export const reels = [
   },
   {
     id: "pyshop",
-    number: "14",
     title: "PyShop",
     year: "2026",
     role: "Early page",
@@ -197,7 +233,6 @@ export const reels = [
   },
   {
     id: "android",
-    number: "15",
     title: "Android work",
     year: "2026",
     role: "Java",
@@ -211,7 +246,6 @@ export const reels = [
   },
   {
     id: "agents",
-    number: "16",
     title: "Agent experiments",
     year: "2025",
     role: "Early Python",
@@ -225,7 +259,6 @@ export const reels = [
   },
   {
     id: "site",
-    number: "17",
     title: "Final site",
     year: "2025",
     role: "Earlier website",
@@ -238,6 +271,13 @@ export const reels = [
     href: "https://github.com/Ayuussshhh/Final_site",
   },
 ]
+
+export const reels = reelList.map((reel, index) => ({
+  ...reel,
+  number: String(index + 1).padStart(2, "0"),
+}))
+
+export const now = ["hunch", "mandate", "lazur", "lab"]
 
 export const reelById = (id) => reels.find((reel) => reel.id === id)
 
@@ -252,7 +292,8 @@ const projectNames = [
   ["camera", ["facetrace", "face trace"]],
   ["drone", ["drone ide", "drone"]],
   ["lazur", ["lazur"]],
-  ["atlas", ["atlas"]],
+  ["hunch", ["hunch", "atlas"]],
+  ["mandate", ["mandate", "payment agents", "payment agent"]],
   ["lab", ["express solutions", "sap"]],
   ["aura", ["aura"]],
   ["pyshop", ["pyshop", "py shop"]],
