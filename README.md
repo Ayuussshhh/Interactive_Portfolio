@@ -1,150 +1,43 @@
-# 🚀 Modern Portfolio Website
-             
-A stunning, fully responsive portfolio website built with Next.js, Tailwind CSS, and custom shadcn-inspired UI components.
+# Ayush Agrawal — portfolio
 
-## ✨ Features
+An interactive portfolio. Each project is a "reel" with its own animated scene. A visitor can open the reels by hand, or speak to a voice agent that answers from a fixed record and opens the matching reel while it talks.
 
-- **Modern Design**: Clean, professional interface with smooth animations
-- **Fully Responsive**: Perfect viewing experience on all devices
-- **Custom Components**: Reusable UI components built from scratch
-- **Smooth Animations**: Eye-catching transitions and effects
-- **SEO Optimized**: Built with Next.js for optimal performance
-- **Fast Performance**: Optimized for speed and user experience
-- **Easy Customization**: Simple to modify colors, content, and layout
+Live: https://interactiveportfolio-three.vercel.app
 
-## 🛠️ Technologies Used
+## What is on the page
 
-- **Next.js 16** - React framework for production
-- **Tailwind CSS** - Utility-first CSS framework
-- **React 19** - Latest React features
-- **Custom UI Components** - shadcn-inspired design system
+- **Right now**: what is being built today: Hunch, Mandate, Lazur, and the R&D work at Express Solutions Lab.
+- **Reels**: one scene per project, with highlights, stack, live and source links. Move with ← and →, and leave with Esc.
+- **Index**: every public project in a readable grid, split into the work and early work.
+- **Voice**: Speak or Write. A Python agent answers from `python/agent/knowledge.py` and cannot invent a client or a number.
 
-## 📦 Getting Started
-
-First, run the development server:
+## Run it
 
 ```bash
+npm install
+pip install -r python/requirements.txt   # only needed for the voice agent
+cp .env.example .env                     # add an LLM key and a voice key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`/api/ask` starts the Python agent on demand during local development. On Vercel, `vercel.json` runs it as a separate FastAPI service and passes its URL in as `AGENT_URL`.
 
-## 🎨 Customization Guide
+Set `NEXT_PUBLIC_SITE_URL` if the site is served from a domain other than the default. It is used for canonical URLs, the sitemap, and the share image.
 
-### 1. Update Your Information
+## Where things live
 
-**Hero Section** (`src/components/Hero.jsx`):
-- Replace "Your Name" with your actual name
-- Update your title/role
-- Modify the description
+| Path | What it holds |
+| --- | --- |
+| `src/content/reels.js` | Every project: copy, highlights, links, tint, and the "Right now" list. Numbers are assigned from the order. |
+| `src/components/film/Figures.jsx` | The animated SVG scene for each reel |
+| `src/components/film/Cinema.jsx` | Page layout, the Right now panel, the reel view, the folder box, and the index |
+| `src/components/film/Ask.jsx` | Voice and text conversation, streaming audio |
+| `src/components/film/Play.jsx` | Background ASCII field and the four agent cursors |
+| `src/app/opengraph-image.js` | Generated social share image |
+| `python/agent/` | FastAPI voice agent: the record, scene routing, LLM and TTS |
 
-**About Section** (`src/components/About.jsx`):
-- Write your personal journey
-- Update stats (years, projects, clients)
-- Add/remove technologies
+## Adding a project
 
-**Projects** (`src/components/Projects.jsx`):
-- Replace emoji placeholders with real project images
-- Update project titles, descriptions, and tags
-- Add links to live demos and GitHub repos
-
-**Skills** (`src/components/Skills.jsx`):
-- Customize skill categories
-- Update your tech stack
-- Modify experience timeline
-
-**Contact** (`src/components/Contact.jsx`):
-- Update email, phone, and location
-- Add your social media links
-- Customize contact form
-
-### 2. Change Theme Colors
-
-Edit `tailwind.config.js` to customize colors:
-```javascript
-colors: {
-  primary: "270 91% 65%", // Change this HSL value
-  // Modify other colors as needed
-}
-```
-
-### 3. Add Your Images
-
-- Add profile image in the About section
-- Replace project emoji placeholders with actual screenshots
-- Optimize images for web (WebP format recommended)
-
-## 📱 Sections Overview
-
-- **Hero** - Eye-catching introduction with animated background
-- **About** - Personal bio, stats, and tech stack
-- **Projects** - Portfolio showcase with descriptions and links
-- **Skills** - Technical skills and experience timeline
-- **Contact** - Contact form and social media links
-- **Footer** - Simple footer with copyright
-
-## 🚀 Deployment
-
-### Deploy to Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Go to [Vercel](https://vercel.com/new)
-3. Import your repository
-4. Deploy!
-
-### Build for Production
-
-```bash
-npm run build
-npm start
-```
-
-## 📁 Project Structure
-
-```
-src/
-├── app/
-│   ├── globals.css          # Global styles and CSS variables
-│   ├── layout.js            # Root layout with metadata
-│   └── page.js              # Home page (imports all sections)
-├── components/
-│   ├── ui/                  # Reusable UI components
-│   │   ├── button.jsx       # Button component
-│   │   ├── card.jsx         # Card component
-│   │   └── badge.jsx        # Badge component
-│   ├── Navbar.jsx           # Sticky navigation bar
-│   ├── Hero.jsx             # Hero section with animations
-│   ├── About.jsx            # About section
-│   ├── Projects.jsx         # Projects showcase
-│   ├── Skills.jsx           # Skills and experience
-│   ├── Contact.jsx          # Contact form and info
-│   └── Footer.jsx           # Footer
-└── lib/
-    └── utils.js             # Utility functions
-```
-
-## 💡 Pro Tips
-
-1. **Performance**: Keep images optimized and use Next.js Image component
-2. **SEO**: Update metadata in `layout.js` with your information
-3. **Accessibility**: All components follow accessibility best practices
-4. **Responsive**: Test on different screen sizes
-5. **Dark Mode**: Color scheme is set up for easy dark mode implementation
-
-## 🎯 Next Steps
-
-- [ ] Add your actual content and images
-- [ ] Update all social media links
-- [ ] Add real project screenshots
-- [ ] Customize colors to match your brand
-- [ ] Add Google Analytics (optional)
-- [ ] Set up contact form backend
-- [ ] Deploy to Vercel
-
----
-
-Made with ❤️ using Next.js and Tailwind CSS
+1. Add an entry to `reels` in `src/content/reels.js`. Give it an `id`, a `kind`, and a `tint`.
+2. Add a scene function, caption, and story beats for that `id` in `Figures.jsx`.
+3. Add the facts to `RECORD` in `python/agent/knowledge.py`, and the `id` with its spoken names to `SCENES` and `_PROJECT_NAMES` in `python/agent/llm.py`. Also add it to `projectNames` in `reels.js`.
