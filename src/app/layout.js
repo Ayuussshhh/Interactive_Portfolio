@@ -1,6 +1,5 @@
 import { Inter, Newsreader } from "next/font/google"
 import "./globals.css"
-import "./experience.css"
 import "./cinema.css"
 
 const inter = Inter({
