@@ -147,13 +147,13 @@ export default function Home() {
           <h2>Experience</h2>
           <div className="jobs">
             {experience.map((job) => (
-              <article key={job.title}>
+              <article key={job.title + job.right}>
                 <div>
                   <h3><a href={job.href}>{job.title}</a></h3>
                   <p>{job.sub}</p>
                   <p className="meta">{job.right}</p>
                 </div>
-                <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                {job.points && <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>}
               </article>
             ))}
             <article>

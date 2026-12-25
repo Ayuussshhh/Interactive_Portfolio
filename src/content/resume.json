@@ -23,15 +23,15 @@
   "sections": [
     {
       "title": "Summary",
-      "text": "Full-stack and backend engineer with 18 months of industry experience in SAP and ERP software, and open-source developer tools in Rust. I learn complex systems by building them, breaking them on purpose and finding out why they failed. Available full-time now."
+      "text": "Full-stack and backend engineer with 18 months in SAP and ERP software and open-source tools in Rust. I learn complex systems by building them, breaking them and finding out why they failed. Available full-time now."
     },
     {
       "title": "Experience",
       "items": [
         {
           "title": "Express Solutions Lab",
-          "sub": "Junior Developer, Indore (interned in Apr 2025)",
-          "right": "Apr 2025 – Sep 2026",
+          "sub": "Junior Developer, full-time, Indore",
+          "right": "May 2025 – Sep 2026",
           "href": "https://expresssolutionslab.com",
           "points": [
             "Co-built a Next.js dashboard with two teammates to trace failed SAP Business One syncs. It showed the full error, user and timestamp where SAP had shown a truncated message.",
@@ -41,6 +41,12 @@
             "Tested 20–25 workflows per ERP module and reported 30–40 defects, including 10 critical ones. All were fixed before release. Worked with an external audit team during penetration testing.",
             "Built SAP reports with SQL and Crystal Reports. Presented ERP workflows to five to six client companies."
           ]
+        },
+        {
+          "title": "Express Solutions Lab",
+          "sub": "Research and Development Intern, hired full-time after one month",
+          "right": "Apr 2025",
+          "href": "https://expresssolutionslab.com"
         }
       ]
     },
