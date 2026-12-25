@@ -276,7 +276,7 @@ export const awards = [
 export const faqs = [
   {
     q: "Who is Ayush Agrawal?",
-    a: "Ayush Agrawal is a software engineer in Indore, India. He builds full-stack products, backends and developer tools, and spent 18 months on SAP and ERP software at Express Solutions Lab.",
+    a: "Ayush Agrawal is a software engineer in Indore, India. He builds full-stack products, backends and developer tools, and spent 18 months on SAP and ERP software at Express Solutions Lab, one as an intern and the rest full-time.",
   },
   {
     q: "What roles is he looking for?",

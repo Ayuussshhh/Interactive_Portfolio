@@ -19,7 +19,7 @@ export default function ResumeSheet({ data, heading = "h2" }) {
           <h3>{section.title}</h3>
           {section.text && <p>{section.text}</p>}
           {section.items?.map((item) => (
-            <div key={item.title} className="sheet-item">
+            <div key={item.title + item.right} className="sheet-item">
               <div className="sheet-line">
                 <p><strong>{item.title}</strong>{item.sub && <> <span>{item.sub}</span></>}</p>
                 {item.rightHref && linkable ? <a href={item.rightHref}>{item.right}</a> : <em>{item.right}</em>}
