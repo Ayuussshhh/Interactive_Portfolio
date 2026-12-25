@@ -30,7 +30,7 @@ const reelList = [
     kind: "log",
     tint: "#ffb15a",
     line: "A failed SAP call kept the whole reason, the time, and the person.",
-    body: "Research and development intern in Indore, April 2025 to September 2026. SAP Business One, ERP workflows, and product work in Next.js and PostgreSQL. The client stays confidential.",
+    body: "Junior developer in Indore, May 2025 to September 2026, after a one-month internship in April 2025. SAP Business One, ERP workflows, and product work in Next.js and PostgreSQL. The client stays confidential.",
     points: [
       "A Next.js log for SAP Business One calls: thirty operations a page, outcome in colour, time and person on every error",
       "Payable, receivable, banking reconciliation, and portal workflows walked end to end",
