@@ -1,0 +1,79 @@
+% One-page software engineer resume template
+% From https://www.ayushhh.me/resume-template. Free to use, change and share. No credit needed.
+% Compiles with pdfLaTeX, XeLaTeX or LuaLaTeX. In Overleaf: new blank project, upload this file, compile.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault]{carlito} % A free font with the same widths as Calibri
+\usepackage[a4paper,margin=14mm,top=12mm,bottom=12mm]{geometry}
+\usepackage{xcolor,enumitem,titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{006655}
+\definecolor{ink}{HTML}{152539}
+\definecolor{soft}{HTML}{435669}
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=4.5mm,itemsep=1.5pt,topsep=2pt,parsep=0pt,label=\textcolor{accent}{\textbullet}}
+\titleformat{\section}{\color{accent}\bfseries\normalsize}{}{0pt}{\MakeUppercase}[{\color{accent!30}\titlerule}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+
+% \entry{Company or project}{Job title or tools}{Dates or link}
+\newcommand{\entry}[3]{\par\vspace{4pt}\textbf{\large #1}\hspace{6pt}\textcolor{soft}{#2}\hfill\textcolor{soft}{#3}\par}
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{\textbf{#2}}}}
+\newcommand{\dotsep}{\enspace\textcolor{soft}{\textperiodcentered}\enspace}
+
+\begin{document}
+
+{\fontsize{25}{28}\selectfont\bfseries Your Name}\par\vspace{3pt}
+{\large\bfseries\color{accent}Software Engineer / The kind of work you want next}\par\vspace{3pt}
+\textcolor{soft}{City, Country (remote or open to relocate)}\dotsep
+\link{mailto:you@example.com}{you@example.com}\dotsep
+\link{https://example.com}{yoursite.com}\dotsep
+\link{https://github.com}{github.com/you}\dotsep
+\link{https://www.linkedin.com}{LinkedIn}
+
+\section{Summary}
+Two or three sentences: what kind of engineer you are, how long you have worked and on what, and when you can start. Leave out words like ``passionate''. Say something only you could say.
+
+\section{Experience}
+\entry{Most Recent Company}{Your job title, City}{Mon Year -- Present}
+\begin{itemize}
+  \item Start with a verb and name what you owned. Say which part you changed and which technology you changed it with, so an engineer can picture the work.
+  \item Give a result with its unit: seconds saved, errors removed, people served. If it is an estimate, write ``about'' or ``an estimated''.
+\end{itemize}
+\entry{Earlier Company}{Your job title, City}{Mon Year -- Mon Year}
+\begin{itemize}
+  \item Describe the problem first, then what you built. ``Failed syncs showed a cut-off message, so I built a log with the full error, user and time.''
+  \item Say what was yours on shared work. ``Co-built with two teammates'' is stronger in an interview than a claim you have to walk back.
+  \item Keep each role to two or three points. Cut the one you would least like to be asked about.
+\end{itemize}
+
+\section{Selected projects}
+\entry{Project One}{Language, Framework, Database}{\link{https://example.com}{Website}}
+\begin{itemize}
+  \item Say who it is for and what it lets them do. Add the hardest technical decision and why you made it. Link to something a stranger can open.
+\end{itemize}
+\entry{Project Two}{Language, Framework, Tool}{\link{https://github.com}{GitHub}}
+\begin{itemize}
+  \item Show evidence that it works: a test suite, a benchmark, a published package or real users. Name the size of the test, not only the score.
+\end{itemize}
+\entry{Project Three}{Language, Framework, API}{\link{https://github.com}{GitHub}}
+\begin{itemize}
+  \item Pick a project that shows something the first two do not. Three strong projects say more than eight names in a list.
+\end{itemize}
+
+\section{Technical skills}
+\textbf{Languages:} List only what you would be happy to be interviewed in\par
+\textbf{Web and data:} Match the wording of the job post where it is true of you\par
+\textbf{Tools and testing:} Testing, CI, cloud and version control tools you have used
+
+\section{Achievements}
+\textbf{Award or hackathon:} What you built and how large the team was
+
+\section{Education}
+\entry{Degree in Your Subject}{}{Expected Month Year}
+University name, City
+
+\end{document}

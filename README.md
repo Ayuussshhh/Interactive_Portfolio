@@ -1,15 +1,16 @@
 # Ayush Agrawal — portfolio
 
-An interactive portfolio. Each project is a "reel" with its own animated scene. A visitor can open the reels by hand, or speak to a voice agent that answers from a fixed record and opens the matching reel while it talks.
+The portfolio of a full-stack software engineer: case studies with evidence, a one-page résumé, and a free résumé template.
 
 Live: https://www.ayushhh.me
 
-## What is on the page
+## Pages
 
-- **Right now**: what is being built today: Hunch, Mandate, Lazur, and the R&D work at Express Solutions Lab.
-- **Reels**: one scene per project, with highlights, stack, live and source links. Move with ← and →, and leave with Esc.
-- **Index**: every public project in a readable grid, split into the work and early work.
-- **Voice**: Speak or Write. A Python agent answers from `python/agent/knowledge.py` and cannot invent a client or a number.
+- `/`: who I am, results, selected work, experience, and quick answers for recruiters
+- `/work/<slug>`: one case study per project, with its limits
+- `/resume`: the résumé as a page and a PDF
+- `/resume-template`: the same layout as a free Word, LaTeX and PDF template
+- `/play`: the earlier interactive version, with a voice agent that answers from `python/agent/knowledge.py`
 
 ## Run it
 
@@ -28,16 +29,21 @@ Set `NEXT_PUBLIC_SITE_URL` if the site is served from a domain other than the de
 
 | Path | What it holds |
 | --- | --- |
-| `src/content/reels.js` | Every project: copy, highlights, links, tint, and the "Right now" list. Numbers are assigned from the order. |
-| `src/components/film/Figures.jsx` | The animated SVG scene for each reel |
-| `src/components/film/Cinema.jsx` | Page layout, the Right now panel, the reel view, the folder box, and the index |
-| `src/components/film/Ask.jsx` | Voice and text conversation, streaming audio |
-| `src/components/film/Play.jsx` | Background ASCII field and the four agent cursors |
-| `src/app/opengraph-image.js` | Generated social share image |
-| `python/agent/` | FastAPI voice agent: the record, scene routing, LLM and TTS |
+| `src/content/work.js` | Case studies, other projects, awards, and FAQ answers |
+| `src/content/resume.json` | The résumé. The home page's experience and skills come from here too |
+| `src/content/resume-template.json` | Placeholder text for the template |
+| `src/components/site/Proof.jsx` | The evidence shown beside each project |
+| `src/lib/site.js` | Name, email, links, and the `updated` date used by the sitemap |
+| `src/app/(site)` | The main site |
+| `src/app/(film)`, `src/components/film`, `src/content/reels.js` | The interactive version at `/play` |
+| `python/agent/` | FastAPI voice agent |
+
+## Updating the résumé
+
+1. Edit `src/content/resume.json`, and `updated` in `src/lib/site.js`.
+2. Run `npm run build && npm start`, then `node scripts/print_resume_pdf.mjs` to print both PDFs.
+3. If you changed the template, run `python scripts/build_resume_docx.py` and edit the `.tex` file by hand.
 
 ## Adding a project
 
-1. Add an entry to `reels` in `src/content/reels.js`. Give it an `id`, a `kind`, and a `tint`.
-2. Add a scene function, caption, and story beats for that `id` in `Figures.jsx`.
-3. Add the facts to `RECORD` in `python/agent/knowledge.py`, and the `id` with its spoken names to `SCENES` and `_PROJECT_NAMES` in `python/agent/llm.py`. Also add it to `projectNames` in `reels.js`.
+Add an entry to `work` in `src/content/work.js` and a figure with the same slug in `Proof.jsx`. The page, sitemap, share image and structured data follow from it. Keep caveats next to numbers. To add it to `/play` as well, add it to `reels.js`, `Figures.jsx`, and the agent's `knowledge.py` and `llm.py`.
