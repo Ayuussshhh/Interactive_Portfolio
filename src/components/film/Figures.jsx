@@ -36,7 +36,7 @@ const captions = {
   citronics: "A fest page, a payment, then a ticket.",
   camera: "A face check writes a row and an audit.",
   drone: "A drone frame, with thrust, drag, and wind marked on it.",
-  lazur: "Agents move and talk. The product is not public yet.",
+  lazur: "Agents move and talk. The app is still in development.",
   aura: "A shelf of AI tools. One starts. The repositories sit underneath.",
   pyshop: "A study shop: a person, a few groceries, a Django till. Not a finished store.",
   android: "A laptop API, a phone, and agents on the same line. The apps are not named in the README.",
@@ -57,7 +57,7 @@ const stories = {
   citronics: ["Click register", "The payment clears", "The ticket is printed"],
   camera: ["The face is checked", "The row is written", "The audit is kept"],
   drone: ["The frame is built", "The rotors spin", "Thrust, drag, and wind"],
-  lazur: ["Agents arrive", "They talk", "Still not public"],
+  lazur: ["Agents arrive", "They talk", "Still in development"],
   aura: ["The tools are shelved", "One starts", "The repository opens"],
   pyshop: ["The shelf", "He takes an item", "The Django till records it"],
   android: ["The laptop offers an API", "The phone joins", "Agents connect"],
@@ -437,7 +437,7 @@ function Lazur() {
   return (
     <g>
       <ellipse className="veil" cx="380" cy="190" rx="220" ry="120" />
-      <text className="quiet center" x="380" y="188" textAnchor="middle">not public yet</text>
+      <text className="quiet center" x="380" y="188" textAnchor="middle">in development</text>
       <Agent radius={150} delay="0s" duration="9s" />
       <Agent radius={108} delay="-2s" duration="7s" />
       <Agent radius={64} delay="-3.4s" duration="11s" />
