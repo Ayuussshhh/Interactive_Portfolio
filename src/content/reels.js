@@ -4,7 +4,7 @@ const reelList = [
     title: "Hunch",
     year: "2026",
     role: "Built alone",
-    status: "Shipping",
+    status: "Open source",
     group: "feature",
     kind: "search",
     tint: "#d7ff4a",
@@ -17,20 +17,20 @@ const reelList = [
     ],
     stack: "Rust, Tauri, React, SQLite FTS5, EmbeddingGemma",
     href: "https://github.com/Ayuussshhh/hunch_working",
-    site: "https://hunchworkin.vercel.app",
+    site: "https://hunch.ayushhh.me",
     formerly: "Atlas",
   },
   {
     id: "lab",
     title: "R&D log",
-    year: "2025—now",
+    year: "2025–2026",
     role: "Express Solutions Lab",
-    status: "Since April 2025",
+    status: "April 2025 to September 2026",
     group: "feature",
     kind: "log",
     tint: "#ffb15a",
     line: "A failed SAP call kept the whole reason, the time, and the person.",
-    body: "Research and development intern in Indore since April 2025. SAP Business One, ERP workflows, and product work in Next.js and PostgreSQL. The client stays confidential.",
+    body: "Research and development intern in Indore, April 2025 to September 2026. SAP Business One, ERP workflows, and product work in Next.js and PostgreSQL. The client stays confidential.",
     points: [
       "A Next.js log for SAP Business One calls: thirty operations a page, outcome in colour, time and person on every error",
       "Payable, receivable, banking reconciliation, and portal workflows walked end to end",
@@ -133,6 +133,7 @@ const reelList = [
     group: "feature",
     kind: "transfer",
     tint: "#9dffce",
+    status: "Early build",
     line: "A file moves between two machines on the local network, with no cloud account.",
     body: "An AirDrop-style transfer for Windows. The machines already share a room. The file should not have to leave it.",
     stack: "Tauri, React, Rust",
@@ -194,15 +195,20 @@ const reelList = [
   {
     id: "lazur",
     title: "Lazur",
-    year: "Now",
-    role: "Co-founder",
-    status: "Co-founding",
+    year: "2026",
+    role: "Windows app and voice backend",
+    status: "In development",
     group: "feature",
     kind: "buddy",
     tint: "#b8ff6a",
-    line: "An AI buddy, still being shaped.",
-    body: "He is a co-founder of Lazur. The public site is lazur.app. The product details beyond that are not published here.",
-    stack: "Product",
+    line: "Hold a key, talk, and your computer answers.",
+    body: "A voice AI app, still in development. I build the Windows app and work on the real-time voice backend.",
+    points: [
+      "Moved speech recognition to on-device Parakeet TDT, so dictation works offline",
+      "Helped cut the time to first spoken word by about one second",
+      "Added a fallback, so a speech engine failure does not drop the call",
+    ],
+    stack: "Rust, Tauri, React, Python, FastAPI, Pipecat",
     href: "https://lazur.app",
   },
   {
@@ -277,7 +283,7 @@ export const reels = reelList.map((reel, index) => ({
   number: String(index + 1).padStart(2, "0"),
 }))
 
-export const now = ["hunch", "mandate", "lazur", "lab"]
+export const now = ["hunch", "mandate", "lab"]
 
 export const reelById = (id) => reels.find((reel) => reel.id === id)
 

@@ -1,0 +1,132 @@
+{
+  "name": "Ayush Agrawal",
+  "headline": "Software Engineer / Full-stack, backend and developer tools",
+  "location": "Indore, India (open to relocate)",
+  "contacts": [
+    {
+      "label": "agrawalayush.3075@gmail.com",
+      "href": "mailto:agrawalayush.3075@gmail.com"
+    },
+    {
+      "label": "ayushhh.me",
+      "href": "https://www.ayushhh.me"
+    },
+    {
+      "label": "github.com/Ayuussshhh",
+      "href": "https://github.com/Ayuussshhh"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/ayush-agrawal-869940290"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Summary",
+      "text": "Full-stack and backend engineer with 18 months of industry experience in SAP and ERP software, and open-source developer tools in Rust. I learn complex systems by building them, breaking them on purpose and finding out why they failed. Available full-time now."
+    },
+    {
+      "title": "Experience",
+      "items": [
+        {
+          "title": "Express Solutions Lab",
+          "sub": "Research and Development Intern, Indore",
+          "right": "Apr 2025 – Sep 2026",
+          "href": "https://expresssolutionslab.com",
+          "points": [
+            "Co-built a Next.js dashboard with two teammates to trace failed SAP Business One syncs. It showed the full error, user and timestamp where SAP had shown a truncated message.",
+            "Designed the data model linking clients, projects and tasks for a project management product. Built its file uploads and bulk import templates with a senior developer.",
+            "Built SAP Business One add-ons in C# (DI API and UI API), with dashboard workflows for finance users.",
+            "Added Lexical messaging and Slack and GitHub integrations to the project management product, and worked on role-based access with CASL in a Next.js HR app.",
+            "Tested 20–25 workflows per ERP module and reported 30–40 defects, including 10 critical ones. All were fixed before release. Worked with an external audit team during penetration testing.",
+            "Built SAP reports with SQL and Crystal Reports. Presented ERP workflows to five to six client companies."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Selected projects",
+      "items": [
+        {
+          "title": "Hunch",
+          "sub": "Rust, Tauri, React, SQLite FTS5, EmbeddingGemma",
+          "right": "Website",
+          "rightHref": "https://hunch.ayushhh.me",
+          "points": [
+            "Built an open-source, offline Windows search app that combines keyword and semantic results using reciprocal rank fusion. Exact invoice numbers stay searchable while the model downloads."
+          ]
+        },
+        {
+          "title": "SchemaRisk",
+          "sub": "Rust, PostgreSQL, GitHub Actions",
+          "right": "GitHub",
+          "rightHref": "https://github.com/Keystones-Lab/Schema-risk",
+          "points": [
+            "Published a Rust CLI that detects potentially blocking migrations and suggests safer SQL in pull requests. Its verdicts match a real PostgreSQL server on 54 lock and table rewrite checks."
+          ]
+        },
+        {
+          "title": "PromptGuard",
+          "sub": "Python, FastAPI, Transformers",
+          "right": "GitHub",
+          "rightHref": "https://github.com/Ayuussshhh/ETAI-hackathon",
+          "points": [
+            "Combined rules and a transformer to screen documents before they reach an LLM. Added an offline evaluation set and an audit trail for each decision. Advanced to Phase 2 of the ET AI Hackathon."
+          ]
+        },
+        {
+          "title": "Lazur",
+          "sub": "Voice AI app in development. Rust, Tauri, Python, FastAPI, Pipecat",
+          "right": "Website",
+          "rightHref": "https://lazur.app",
+          "points": [
+            "Built on-device dictation for the Windows app with Parakeet TDT and streaming transcription. Helped cut time to first spoken word by about one second on the voice backend."
+          ]
+        },
+        {
+          "title": "Mandate",
+          "sub": "Python, FastAPI, LangGraph, PostgreSQL",
+          "right": "GitHub",
+          "rightHref": "https://github.com/Ayuussshhh/Payment_agents",
+          "points": [
+            "Built a prototype that checks an AI shopping agent’s cart against purchase rules before requesting human approval. A changed cart voids the payment."
+          ]
+        },
+        {
+          "title": "Citronics",
+          "sub": "Node.js, React, HDFC payments",
+          "right": "GitHub",
+          "rightHref": "https://github.com/Ayuussshhh/Citronics_2k26",
+          "points": [
+            "Built the registration backend and integrated HDFC payments into the frontend for a college festival. In its first year, our platform handled an estimated 20,000–30,000 registrations and ₹1.5–2 lakh in payments."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Technical skills",
+      "rows": [
+        ["Languages", "Python, TypeScript, JavaScript, Rust, SQL, C#"],
+        ["Backend and data", "FastAPI, Node.js, NestJS, REST, WebSockets, PostgreSQL, SQLite, SAP Business One"],
+        ["Frontend and desktop", "React, Next.js, Tailwind CSS, Material UI, Tauri"],
+        ["AI and tooling", "LangGraph, Pipecat, LLM APIs, embeddings, retrieval, pytest, Docker, GitHub Actions, Git"]
+      ]
+    },
+    {
+      "title": "Achievements",
+      "rows": [
+        ["Winner, Hackwave 2.0", "Built a multi-agent planning tool in a team of five."]
+      ]
+    },
+    {
+      "title": "Education",
+      "items": [
+        {
+          "title": "B.Tech in Computer Science and Engineering",
+          "right": "Expected May 2027",
+          "text": "Chamelidevi Institute of Technology and Management, RGPV, Indore"
+        }
+      ]
+    }
+  ]
+}

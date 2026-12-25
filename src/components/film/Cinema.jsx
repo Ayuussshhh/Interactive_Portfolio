@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
@@ -100,6 +100,7 @@ export default function Cinema() {
         <nav>
           <a href="https://github.com/Ayuussshhh" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/ayush-agrawal-869940290" target="_blank" rel="noreferrer">LinkedIn</a>
+          <Link href="/" prefetch={false}>Main site</Link>
           <a href="#index">Index</a>
         </nav>
       </header>

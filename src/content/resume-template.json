@@ -1,0 +1,106 @@
+{
+  "name": "Your Name",
+  "headline": "Software Engineer / The kind of work you want next",
+  "location": "City, Country (remote or open to relocate)",
+  "contacts": [
+    {
+      "label": "you@example.com",
+      "href": "mailto:you@example.com"
+    },
+    {
+      "label": "yoursite.com",
+      "href": "https://example.com"
+    },
+    {
+      "label": "github.com/you",
+      "href": "https://github.com"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Summary",
+      "text": "Two or three sentences: what kind of engineer you are, how long you have worked and on what, and when you can start. Leave out words like “passionate”. Say something only you could say."
+    },
+    {
+      "title": "Experience",
+      "items": [
+        {
+          "title": "Most Recent Company",
+          "sub": "Your job title, City",
+          "right": "Mon Year – Present",
+          "points": ["Start with a verb and name what you owned. Say which part you changed and which technology you changed it with, so an engineer can picture the work.", "Give a result with its unit: seconds saved, errors removed, people served. If it is an estimate, write “about” or “an estimated”."]
+        },
+        {
+          "title": "Earlier Company",
+          "sub": "Your job title, City",
+          "right": "Mon Year – Mon Year",
+          "points": [
+            "Describe the problem first, then what you built. “Failed syncs showed a cut-off message, so I built a log with the full error, user and time.”",
+            "Say what was yours on shared work. “Co-built with two teammates” is stronger in an interview than a claim you have to walk back.",
+            "Keep each role to two or three points. Cut the one you would least like to be asked about."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Selected projects",
+      "items": [
+        {
+          "title": "Project One",
+          "sub": "Language, Framework, Database",
+          "right": "Website",
+          "rightHref": "https://example.com",
+          "points": [
+            "Say who it is for and what it lets them do. Add the hardest technical decision and why you made it. Link to something a stranger can open."
+          ]
+        },
+        {
+          "title": "Project Two",
+          "sub": "Language, Framework, Tool",
+          "right": "GitHub",
+          "rightHref": "https://github.com",
+          "points": [
+            "Show evidence that it works: a test suite, a benchmark, a published package or real users. Name the size of the test, not only the score."
+          ]
+        },
+        {
+          "title": "Project Three",
+          "sub": "Language, Framework, API",
+          "right": "GitHub",
+          "rightHref": "https://github.com",
+          "points": [
+            "Pick a project that shows something the first two do not. Three strong projects say more than eight names in a list."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Technical skills",
+      "rows": [
+        ["Languages", "List only what you would be happy to be interviewed in"],
+        ["Web and data", "Match the wording of the job post where it is true of you"],
+        ["Tools and testing", "Testing, CI, cloud and version control tools you have used"]
+      ]
+    },
+    {
+      "title": "Achievements",
+      "rows": [
+        ["Award or hackathon", "What you built and how large the team was"]
+      ]
+    },
+    {
+      "title": "Education",
+      "items": [
+        {
+          "title": "Degree in Your Subject",
+          "right": "Expected Month Year",
+          "text": "University name, City"
+        }
+      ]
+    }
+  ]
+}
